@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Changing Content & Attributes</title>
+  </head>
+  <body>
+    <h1 id="myHeading">Original Heading Text</h1>
+    <p id="myParagraph">This is the original paragraph content.</p>
+    <img
+      id="myImage"
+      src="https://via.placeholder.com/150"
+      alt="Placeholder Image"
+    /><br /><br />
+    <a id="myLink" href="https://www.google.com">Visit Google</a>
+
+    <script>
+      // 1. Find the <h1> element by its ID and replace its content with new HTML tags (bold + italic)
+      // innerHTML lets you insert rich text, including formatting tags like <strong> and <em>
+      const headingElement = document.getElementById("myHeading");
+      headingElement.innerHTML =
+        "<strong>New <em>Updated</em> Heading</strong>";
+
+      // 2. Find the <p> element by its ID and replace its content with plain text only
+      // textContent is safer than innerHTML because it doesn’t allow HTML tags — just raw text
+      const paragraphElement = document.getElementById("myParagraph");
+      paragraphElement.textContent =
+        "The paragraph content has been changed to plain text.";
+
+      // 3. Find the <img> element and update its image source and alt text
+      // setAttribute lets you change any HTML attribute — here we swap the image and give it a better description
+      const imageElement = document.getElementById("myImage");
+      imageElement.setAttribute("src", "https://picsum.photos/id/237/150/150"); // New image URL
+      imageElement.setAttribute("alt", "Cute Black Labarador Puppy"); // Better alt text for accessibility
+
+      // 4. Find the <a> link and update its destination, behavior, and visible text
+      // We change the link to go to W3Schools, open in a new tab, and show new link text
+      const linkElement = document.getElementById("myLink");
+      linkElement.setAttribute("href", "https://www.w3schools.com"); // New destination
+      linkElement.setAttribute("target", "_blank"); // Makes the link open in a new tab
+      linkElement.textContent = "Visit W3Schools"; // Updates the clickable text
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini SPA Demo</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      nav button {
+        margin-right: 10px;
+        padding: 8px 16px;
+      }
+      #view {
+        margin-top: 20px;
+        border-top: 1px solid #ccc;
+        padding-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mini SPA Demo</h1>
+
+    <!-- Navigation buttons to switch views -->
+    <nav>
+      <!-- This button triggers the showView() function and passes in 'home' as the view name -->
+      <!-- It means: “When this button is clicked, run the function called showView and give it the word 'home' as input.” -->
+      <button onclick="showView('home')">Home</button>
+
+      <!-- This button triggers the showView() function and passes in 'about' as the view name -->
+      <!-- It means: “When this button is clicked, run the function called showView and give it the word 'about' as input.” -->
+      <button onclick="showView('about')">About</button>
+
+      <!-- This button triggers the showView() function and passes in 'contact' as the view name -->
+      <!-- It means: “When this button is clicked, run the function called showView and give it the word 'contact' as input.” -->
+      <button onclick="showView('contact')">Contact</button>
+    </nav>
+
+    <!-- This is the container where content will be dynamically inserted -->
+    <div id="view"></div>
+
+    <script>
+      // Define the content for each view as HTML strings
+      const views = {
+        home: `
+        <h2>Home</h2>
+        <p>Welcome to our mini SPA. This is the home view.</p>
+      `,
+        about: `
+        <h2>About</h2>
+        <p>This demo shows how to switch views without reloading the page.</p>
+      `,
+        contact: `
+        <h2>Contact</h2>
+        <p>You can reach us at <a href="mailto:info@example.com">info@example.com</a>.</p>
+      `,
+      };
+
+      // This function replaces the content inside the #view container
+      function showView(viewName) {
+        // Get the container element (<div> with an id "view") where content will be shown
+        const viewContainer = document.getElementById("view");
+
+        // Replace its inner HTML with the selected view's content
+        viewContainer.innerHTML = views[viewName];
+      }
+
+      // Show the default view when the page loads
+      showView("home");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Styles & Animation</title>
+    <style>
+      .red-background {
+        background-color: red;
+        color: white;
+        padding: 10px;
+        margin-top: 10px;
+      }
+      .fade-in {
+        opacity: 0;
+        animation: fadeIn 2s forwards;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="changeStyleBtn">Toggle Red Background</button>
+    <p id="styledParagraph">This paragraph's style will change.</p>
+    <button id="animateBtn">Fade In Heading</button>
+    <h1 id="animatedHeading">I will fade in!</h1>
+
+    <script>
+      // 1. Find the paragraph element by its ID so we can change its style
+      const paragraph = document.getElementById("styledParagraph");
+
+      // When the "Toggle Red Background" button is clicked:
+      // - If the paragraph already has a red background, remove the styles (reset to default)
+      // - If it doesn't, apply red background and white text using inline styles
+      document
+        .getElementById("changeStyleBtn")
+        .addEventListener("click", () => {
+          if (paragraph.style.backgroundColor === "red") {
+            paragraph.style.backgroundColor = ""; // Remove background color
+            paragraph.style.color = ""; // Remove text color
+          } else {
+            paragraph.style.backgroundColor = "red"; // Set background to red
+            paragraph.style.color = "white"; // Set text color to white
+          }
+        });
+
+      // 2. Find the heading element by its ID so we can animate it
+      const headingToAnimate = document.getElementById("animatedHeading");
+
+      // Make sure the heading starts invisible by setting its opacity to 0
+      headingToAnimate.style.opacity = "0";
+
+      // When the "Fade In Heading" button is clicked:
+      // - Add the CSS class 'fade-in' to the heading
+      // - This triggers the animation defined in the CSS, making the heading fade in smoothly
+      document.getElementById("animateBtn").addEventListener("click", () => {
+        headingToAnimate.classList.add("fade-in");
+      });
+    </script>
+  </body>
+</html>

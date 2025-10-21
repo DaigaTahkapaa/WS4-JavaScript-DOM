@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Elements</title>
+  </head>
+  <body>
+    <h1>Dynamic Element Creation Demo</h1>
+    <button id="addParagraphBtn">Add New Paragraph</button>
+    <button id="addListItemBtn">Add New List Item</button>
+    <ul id="myList">
+      <li>Existing List Item 1</li>
+    </ul>
+
+    <script>
+      // Keep track of how many paragraphs we've added so we can number them
+      let paragraphCount = 0;
+
+      // When the "Add New Paragraph" button is clicked:
+      document
+        .getElementById("addParagraphBtn")
+        .addEventListener("click", () => {
+          // Step 1: Make a brand new <p> element (this doesn't exist yet — we're creating it)
+          const newParagraph = document.createElement("p");
+
+          // Step 2: Set what the paragraph says and make the text blue
+          paragraphCount++; // Increase the count so each paragraph gets a new number
+          newParagraph.textContent = `Dynamically created paragraph #${paragraphCount}`;
+          newParagraph.style.color = "blue"; // Make the text color blue
+
+          // Step 3: Append the newly created <p> element to the <body> of the document, making it part of the visible DOM structure
+          document.body.appendChild(newParagraph);
+        });
+
+      // Keep track of how many list items we've added so we can number them
+      let listItemCount = 1;
+
+      // When the "Add New List Item" button is clicked:
+      document
+        .getElementById("addListItemBtn")
+        .addEventListener("click", () => {
+          // Step 1: Make a brand new <li> element (a list item)
+          const newListItem = document.createElement("li");
+
+          // Step 2: Set what the list item says
+          listItemCount++; // Increase the count so each item gets a new number
+          newListItem.textContent = `New List Item ${listItemCount}`;
+
+          // Step 3: Add the new list item to the existing <ul> list on the page
+          const myList = document.getElementById("myList"); // Find the list
+          myList.appendChild(newListItem); // Add the new item to the list
+        });
+    </script>
+  </body>
+</html>

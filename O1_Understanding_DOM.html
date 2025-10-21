@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Introduction</title>
+  </head>
+  <body>
+    <!--h1 tag with and id "main-title" -->
+    <h1 id="main-title">Welcome to DOM Scripting!</h1>
+    <!-- p tag with class "intro-text" -->
+    <p class="intro-text">This is an introductory paragraph.</p>
+    <script>
+      // Select the <h1> element with ID "main-title" and assign it to the variable 'titleElement' for later use
+      const titleElement = document.getElementById("main-title");
+      // Display the current <h1> text stored in 'titleElement' to the console
+      console.log("Title Element:", titleElement.textContent);
+
+      // Select all elements with the class "intro-text" and store them in the 'introParagraphs' collection
+      const introParagraphs = document.getElementsByClassName("intro-text");
+
+      // Log the text content of the first element (index [0]) from the 'introParagraphs' collection to the console
+      console.log("Intro Paragraphs:", introParagraphs[0].textContent);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finding Elements</title>
+  </head>
+  <body>
+    <h1 id="unique-id">My Unique Heading</h1>
+    <p class="info-text">First info paragraph.</p>
+    <p class="info-text">Second info paragraph.</p>
+    <div>A simple div.</div>
+    <div>Another div.</div>
+    <ul>
+      <li>List Item 1</li>
+      <li>List Item 2</li>
+    </ul>
+
+    <script>
+      // 1. Select the <h1> element with ID "unique-id" and store it in 'uniqueHeading'
+      const uniqueHeading = document.getElementById("unique-id");
+      // Log the text content of the selected <h1>
+      console.log("Element by ID:", uniqueHeading.textContent);
+
+      // 2. Select all <p> elements with the class "info-text" and store them in 'infoParagraphs' collection
+      const infoParagraphs = document.getElementsByClassName("info-text");
+      // Log the text content of the first matching <p> element (index [0] from the 'infoParagraphs'collection
+      console.log("Elements by Class Name:", infoParagraphs[0].textContent);
+
+      // 3. Select all <p> elements on the page and store them in 'allParagraphs' collection
+      const allParagraphs = document.getElementsByTagName("p");
+      // Count how many <p> elements were selected using the .length property of the 'allParagraphs' collection
+      console.log(
+        "Elements by Tag Name (all paragraphs):",
+        allParagraphs.length
+      );
+
+      // 4. Select the first <div> element on the page using a CSS-style selector and store it in 'firstDiv'
+      const firstDiv = document.querySelector("div");
+      // Log the text content of the first <div> element on the page
+      console.log("First Div by Query Selector:", firstDiv.textContent);
+
+      // 5. Select all <li> elements inside a <ul> and store them in 'allListItems' (NodeList)
+      const allListItems = document.querySelectorAll("ul li");
+      // Log the number of <li> elements found to confirm the selector matched all list items
+      console.log("All List Items by Query Selector All:", allListItems.length);
+    </script>
+  </body>
+</html>
